@@ -1,13 +1,12 @@
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
+import { notFound } from 'next/navigation'
 import { getAllTags, getPostsByTag, getPostNumbers } from '@/lib/blog'
 import { PostCard } from '@/components/post-card'
 import { Footer } from '@/components/footer'
 import type { Metadata } from 'next'
 
-export async function generateStaticParams() {
-  return getAllTags().map((tag) => ({ lang: 'en', tag: tag.slug }))
-}
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({
   params,
@@ -32,7 +31,8 @@ export default async function TagPage({
 }) {
   const { tag } = await params
   const info = getAllTags().find((t) => t.slug === tag)
-  const label = info?.label ?? tag
+  if (!info) notFound()
+  const label = info.label
   const posts = getPostsByTag(tag)
   const numbers = getPostNumbers()
 

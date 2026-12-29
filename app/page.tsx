@@ -6,6 +6,8 @@ import { Footer } from '@/components/footer'
 import { ScrambleText } from '@/components/scramble-text'
 import { links } from '@/lib/site'
 
+export const dynamic = 'force-dynamic'
+
 export default function Page() {
   const allPosts = getSortedPostsData()
   const latestPosts = allPosts.slice(0, 8)

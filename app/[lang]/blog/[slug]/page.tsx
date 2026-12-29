@@ -1,14 +1,13 @@
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
+import { notFound } from 'next/navigation'
 import { getPostData, getAllPostSlugs, getAdjacentPosts, tagSlug } from '@/lib/blog'
 import { Footer } from '@/components/footer'
 import { PostNav } from '@/components/post-nav'
 import { site, links } from '@/lib/site'
 import type { Metadata } from 'next'
 
-export async function generateStaticParams() {
-  return getAllPostSlugs().map((slug) => ({ lang: 'en', slug }))
-}
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({
   params,
@@ -16,6 +15,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string; slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
+  if (!getAllPostSlugs().includes(slug)) notFound()
   const post = await getPostData(slug)
 
   return {
@@ -53,6 +53,7 @@ export default async function BlogPostPage({
   params: Promise<{ lang: string; slug: string }>
 }) {
   const { slug } = await params
+  if (!getAllPostSlugs().includes(slug)) notFound()
   const post = await getPostData(slug)
   const { newer, older } = getAdjacentPosts(slug)
   const url = `${site.url}/en/blog/${slug}`

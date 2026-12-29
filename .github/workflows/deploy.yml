@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Pages
+name: Deploy to Cloudflare Workers
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: pages-production
+  group: workers-production
   cancel-in-progress: false
 
 permissions:
@@ -17,7 +17,6 @@ permissions:
 env:
   NODE_VERSION: 22
   PNPM_VERSION: 12
-  CLOUDFLARE_PAGES_PROJECT: njfamirm-ws
 
 jobs:
   deploy:
@@ -42,15 +41,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build (includes cover optimization prebuild)
-        run: pnpm build
+      - name: Build SSR Worker
+        run: pnpm cf:build
 
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          packageManager: pnpm
-          wranglerVersion: '4.120.1'
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          command: pages deploy out --project-name=${{ env.CLOUDFLARE_PAGES_PROJECT }} --branch=${{ github.ref_name }}
+      - name: Deploy to Cloudflare Workers
+        run: pnpm exec wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
