@@ -1,13 +1,10 @@
 import { ImageResponse } from 'next/og'
-import { getPostData, getAllPostSlugs } from '@/lib/blog'
+import { getPostData } from '@/lib/blog'
 import { site } from '@/lib/site'
 
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
-
-export async function generateStaticParams() {
-  return getAllPostSlugs().map((slug) => ({ lang: 'en', slug }))
-}
+export const dynamic = 'force-dynamic'
 
 export default async function Image({
   params,
@@ -16,6 +13,7 @@ export default async function Image({
 }) {
   const { slug } = await params
   const post = await getPostData(slug)
+  if (!post) throw new Error(`Post not found: ${slug}`)
 
   return new ImageResponse(
     (

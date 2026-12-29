@@ -1,0 +1,24 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "njfamirm-blog-cms",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "njfamirm-blog-db",
+      "database_id": "08f0935d-6a27-418d-a119-845d24432b0a"
+    }
+  ],
+  "rules": [
+    {
+      "type": "Text",
+      "globs": ["**/*.html"],
+      "fallthrough": false
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

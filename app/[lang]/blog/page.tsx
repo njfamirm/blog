@@ -15,10 +15,13 @@ export const metadata: Metadata = {
   alternates: { canonical: '/en/blog' },
 }
 
-export default function BlogPage() {
-  const posts = getSortedPostsData()
-  const numbers = getPostNumbers()
-  const tags = getAllTags().slice(0, 8)
+export default async function BlogPage() {
+  const [posts, numbers, tags] = await Promise.all([
+    getSortedPostsData(),
+    getPostNumbers(),
+    getAllTags(),
+  ])
+  const topTags = tags.slice(0, 8)
 
   return (
     <div className="min-h-screen selection:bg-foreground selection:text-background text-foreground">
@@ -45,7 +48,7 @@ export default function BlogPage() {
           <h2 className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-4">
             [TOPICS]
           </h2>
-          <TagIndex tags={tags} />
+          <TagIndex tags={topTags} />
         </div>
 
         <PostLog posts={posts} numbers={numbers} />

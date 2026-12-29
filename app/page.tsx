@@ -8,11 +8,14 @@ import { links } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
 
-export default function Page() {
-  const allPosts = getSortedPostsData()
+export default async function Page() {
+  const [allPosts, numbers, tags] = await Promise.all([
+    getSortedPostsData(),
+    getPostNumbers(),
+    getAllTags(),
+  ])
   const latestPosts = allPosts.slice(0, 8)
-  const numbers = getPostNumbers()
-  const tags = getAllTags().slice(0, 8)
+  const topTags = tags.slice(0, 8)
   return (
     <div className="min-h-screen bg-transparent text-foreground font-sans selection:bg-foreground selection:text-background">
       {/* 
@@ -86,7 +89,7 @@ export default function Page() {
             <h2 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">[TOPICS]</h2>
           </div>
           <div className="p-5 md:p-6">
-            <TagIndex tags={tags} />
+            <TagIndex tags={topTags} />
           </div>
         </section>
 

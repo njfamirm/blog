@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { notFound } from 'next/navigation'
-import { getPostData, getAllPostSlugs, getAdjacentPosts, tagSlug } from '@/lib/blog'
+import { getPostData, getAdjacentPosts, tagSlug } from '@/lib/blog'
 import { Footer } from '@/components/footer'
 import { PostNav } from '@/components/post-nav'
 import { site, links } from '@/lib/site'
@@ -15,8 +15,8 @@ export async function generateMetadata({
   params: Promise<{ lang: string; slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  if (!getAllPostSlugs().includes(slug)) notFound()
   const post = await getPostData(slug)
+  if (!post) notFound()
 
   return {
     title: post.title,
@@ -53,9 +53,9 @@ export default async function BlogPostPage({
   params: Promise<{ lang: string; slug: string }>
 }) {
   const { slug } = await params
-  if (!getAllPostSlugs().includes(slug)) notFound()
   const post = await getPostData(slug)
-  const { newer, older } = getAdjacentPosts(slug)
+  if (!post) notFound()
+  const { newer, older } = await getAdjacentPosts(slug)
   const url = `${site.url}/en/blog/${slug}`
 
   // Structured data: what search engines and LLM crawlers read instead of

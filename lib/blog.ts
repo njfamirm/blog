@@ -1,10 +1,10 @@
+import { getCloudflareContext } from '@opennextjs/cloudflare'
 import { remark } from 'remark'
 import remarkGfm from 'remark-gfm'
 import remarkRehype from 'remark-rehype'
 import rehypeSlug from 'rehype-slug'
 import rehypeHighlight from 'rehype-highlight'
 import rehypeStringify from 'rehype-stringify'
-import generatedPosts from './generated/posts.json'
 
 export interface PostMeta {
   slug: string
@@ -35,35 +35,125 @@ export interface PostCover {
   og: string
 }
 
-interface StoredPost extends PostMeta {
-  content: string
+interface D1PreparedStatement {
+  bind(...values: unknown[]): D1PreparedStatement
+  all<T = Record<string, unknown>>(): Promise<{ results?: T[] }>
+  first<T = Record<string, unknown>>(): Promise<T | null>
 }
 
-const posts = generatedPosts as StoredPost[]
-
-export function getAllPostSlugs(): string[] {
-  return posts.map((post) => post.slug)
+interface D1Database {
+  prepare(query: string): D1PreparedStatement
 }
 
-function toMeta(post: StoredPost): PostMeta {
-  const { content: _content, ...meta } = post
+interface PostRow {
+  slug: string
+  title: string
+  summary: string
+  date: string
+  content?: string
+  draft: number
+  canonical: string | null
+  cover: string | null
+}
+
+interface PostTagRow {
+  post_slug: string
+  name: string
+}
+
+interface TagCountRow {
+  slug: string
+  label: string
+  count: number
+}
+
+function getDb(): D1Database {
+  const { env } = getCloudflareContext()
+  const db = (env as unknown as { DB?: D1Database }).DB
+  if (!db) throw new Error('D1 binding "DB" is not configured')
+  return db
+}
+
+function parseCover(value: string | null): PostCover | undefined {
+  if (!value) return undefined
+  try {
+    const parsed = JSON.parse(value) as Partial<PostCover>
+    if (parsed.full && parsed.thumb && parsed.og) {
+      return { full: parsed.full, thumb: parsed.thumb, og: parsed.og }
+    }
+  } catch {
+    // Ignore malformed optional cover metadata.
+  }
+  return undefined
+}
+
+function toMeta(row: PostRow, tags: string[]): PostMeta {
+  const meta: PostMeta = {
+    slug: row.slug,
+    title: row.title,
+    summary: row.summary,
+    date: row.date,
+    tags,
+    draft: row.draft === 1,
+  }
+  if (row.canonical) meta.canonical = row.canonical
+  const cover = parseCover(row.cover)
+  if (cover) meta.cover = cover
   return meta
 }
 
+async function getTagsByPost(): Promise<Map<string, string[]>> {
+  const db = getDb()
+  const { results = [] } = await db
+    .prepare(
+      `SELECT pt.post_slug, t.name
+       FROM post_tags pt
+       JOIN tags t ON t.id = pt.tag_id
+       ORDER BY t.name COLLATE NOCASE`
+    )
+    .all<PostTagRow>()
+
+  const bySlug = new Map<string, string[]>()
+  for (const row of results) {
+    const tags = bySlug.get(row.post_slug) ?? []
+    tags.push(row.name)
+    bySlug.set(row.post_slug, tags)
+  }
+  return bySlug
+}
+
+export async function getAllPostSlugs(): Promise<string[]> {
+  const db = getDb()
+  const { results = [] } = await db
+    .prepare('SELECT slug FROM posts WHERE draft = 0 ORDER BY date DESC, slug ASC')
+    .all<{ slug: string }>()
+  return results.map((row) => row.slug)
+}
+
 /** Newest first. */
-export function getSortedPostsData(): PostMeta[] {
-  return posts
-    .filter((post) => !post.draft)
-    .map(toMeta)
-    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+export async function getSortedPostsData(): Promise<PostMeta[]> {
+  const db = getDb()
+  const [{ results = [] }, tagsByPost] = await Promise.all([
+    db
+      .prepare(
+        `SELECT slug, title, summary, date, draft, canonical, cover
+         FROM posts
+         WHERE draft = 0
+         ORDER BY date DESC, slug ASC`
+      )
+      .all<PostRow>(),
+    getTagsByPost(),
+  ])
+
+  return results.map((row) => toMeta(row, tagsByPost.get(row.slug) ?? []))
 }
 
 /**
  * Chronological number of each post, oldest = 1. Stable as new posts land,
  * which is why it counts up from the oldest rather than down from the newest.
  */
-export function getPostNumbers(): Map<string, number> {
-  const sorted = getSortedPostsData()
+export async function getPostNumbers(): Promise<Map<string, number>> {
+  const sorted = await getSortedPostsData()
   return new Map(sorted.map((post, i) => [post.slug, sorted.length - i]))
 }
 
@@ -74,40 +164,64 @@ export interface TagInfo {
 }
 
 /** Every tag, most used first, then alphabetical. */
-export function getAllTags(): TagInfo[] {
-  const byslug = new Map<string, { label: string; count: number }>()
+export async function getAllTags(): Promise<TagInfo[]> {
+  const db = getDb()
+  const { results = [] } = await db
+    .prepare(
+      `SELECT t.slug AS slug, t.name AS label, COUNT(DISTINCT p.slug) AS count
+       FROM tags t
+       JOIN post_tags pt ON pt.tag_id = t.id
+       JOIN posts p ON p.slug = pt.post_slug
+       WHERE p.draft = 0
+       GROUP BY t.id, t.slug, t.name
+       ORDER BY count DESC, t.slug ASC`
+    )
+    .all<TagCountRow>()
 
-  for (const post of getSortedPostsData()) {
-    for (const tag of post.tags) {
-      const slug = tagSlug(tag)
-      const existing = byslug.get(slug)
-      if (existing) existing.count += 1
-      else byslug.set(slug, { label: tag, count: 1 })
-    }
-  }
-
-  return [...byslug.entries()]
-    .map(([slug, { label, count }]) => ({ slug, label, count }))
-    .sort((a, b) => b.count - a.count || a.slug.localeCompare(b.slug))
+  return results.map((row) => ({
+    slug: row.slug,
+    label: row.label,
+    count: Number(row.count),
+  }))
 }
 
-export function getPostsByTag(slug: string): PostMeta[] {
-  return getSortedPostsData().filter((post) =>
-    post.tags.some((tag) => tagSlug(tag) === slug)
-  )
+export async function getPostsByTag(slug: string): Promise<PostMeta[]> {
+  const posts = await getSortedPostsData()
+  return posts.filter((post) => post.tags.some((tag) => tagSlug(tag) === slug))
 }
 
 /** Neighbours in reverse-chronological order. */
-export function getAdjacentPosts(slug: string) {
-  const sorted = getSortedPostsData()
+export async function getAdjacentPosts(slug: string) {
+  const sorted = await getSortedPostsData()
   const i = sorted.findIndex((post) => post.slug === slug)
   if (i === -1) return { newer: undefined, older: undefined }
   return { newer: sorted[i - 1], older: sorted[i + 1] }
 }
 
-export async function getPostData(slug: string): Promise<Post> {
-  const stored = posts.find((post) => post.slug === slug)
-  if (!stored) throw new Error(`Post not found: ${slug}`)
+export async function getPostData(slug: string): Promise<Post | null> {
+  const db = getDb()
+  const [row, tags] = await Promise.all([
+    db
+      .prepare(
+        `SELECT slug, title, summary, date, content, draft, canonical, cover
+         FROM posts
+         WHERE slug = ? AND draft = 0`
+      )
+      .bind(slug)
+      .first<PostRow>(),
+    db
+      .prepare(
+        `SELECT t.name
+         FROM post_tags pt
+         JOIN tags t ON t.id = pt.tag_id
+         WHERE pt.post_slug = ?
+         ORDER BY t.name COLLATE NOCASE`
+      )
+      .bind(slug)
+      .all<{ name: string }>(),
+  ])
+
+  if (!row) return null
 
   const processedContent = await remark()
     .use(remarkGfm)
@@ -115,7 +229,10 @@ export async function getPostData(slug: string): Promise<Post> {
     .use(rehypeSlug)
     .use(rehypeHighlight)
     .use(rehypeStringify)
-    .process(stored.content)
+    .process(row.content ?? '')
 
-  return { ...toMeta(stored), contentHtml: processedContent.toString() }
+  return {
+    ...toMeta(row, (tags.results ?? []).map((tag) => tag.name)),
+    contentHtml: processedContent.toString(),
+  }
 }

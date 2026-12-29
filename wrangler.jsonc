@@ -14,6 +14,14 @@
       "service": "njfamirm-blog"
     }
   ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "njfamirm-blog-db",
+      "database_id": "08f0935d-6a27-418d-a119-845d24432b0a",
+      "migrations_dir": "migrations"
+    }
+  ],
   "observability": {
     "enabled": true
   }
