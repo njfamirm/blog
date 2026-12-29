@@ -38,7 +38,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Requires D1 Edit on CLOUDFLARE_API_TOKEN. Non-blocking so single-Worker
+      # deploys still run when the token only has Workers Scripts/Routes access.
       - name: Apply D1 migrations
+        continue-on-error: true
         run: pnpm exec wrangler d1 migrations apply njfamirm-blog-db --remote
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -53,14 +56,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      - name: Deploy CMS Worker
-        run: pnpm exec wrangler deploy --config cms/wrangler.jsonc
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
-      - name: Sync CMS admin token
-        run: printf '%s' "$CMS_ADMIN_TOKEN" | pnpm exec wrangler secret put ADMIN_TOKEN --config cms/wrangler.jsonc
+      - name: Sync admin token
+        run: printf '%s' "$CMS_ADMIN_TOKEN" | pnpm exec wrangler secret put ADMIN_TOKEN
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
