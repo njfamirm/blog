@@ -13,9 +13,7 @@
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "db:migrate:local": "wrangler d1 migrations apply njfamirm-blog-db --local",
-    "db:migrate:remote": "wrangler d1 migrations apply njfamirm-blog-db --remote",
-    "cms:dev": "wrangler dev --config cms/wrangler.jsonc",
-    "cms:deploy": "wrangler deploy --config cms/wrangler.jsonc"
+    "db:migrate:remote": "wrangler d1 migrations apply njfamirm-blog-db --remote"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
