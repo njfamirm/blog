@@ -1,7 +1,7 @@
 import { getSortedPostsData } from '@/lib/blog'
 import { site } from '@/lib/site'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 function escapeXml(value: string) {
   return value.replace(/[<>&'"]/g, (char) => {
@@ -15,8 +15,8 @@ function escapeXml(value: string) {
   })
 }
 
-export function GET() {
-  const posts = getSortedPostsData()
+export async function GET() {
+  const posts = await getSortedPostsData()
 
   const items = posts
     .map((post) => {

@@ -14,7 +14,8 @@ export async function generateMetadata({
   params: Promise<{ tag: string }>
 }): Promise<Metadata> {
   const { tag } = await params
-  const info = getAllTags().find((t) => t.slug === tag)
+  const tags = await getAllTags()
+  const info = tags.find((t) => t.slug === tag)
   const label = info?.label ?? tag
 
   return {
@@ -30,11 +31,14 @@ export default async function TagPage({
   params: Promise<{ tag: string }>
 }) {
   const { tag } = await params
-  const info = getAllTags().find((t) => t.slug === tag)
+  const [tags, posts, numbers] = await Promise.all([
+    getAllTags(),
+    getPostsByTag(tag),
+    getPostNumbers(),
+  ])
+  const info = tags.find((t) => t.slug === tag)
   if (!info) notFound()
   const label = info.label
-  const posts = getPostsByTag(tag)
-  const numbers = getPostNumbers()
 
   return (
     <div className="min-h-screen selection:bg-foreground selection:text-background text-foreground">

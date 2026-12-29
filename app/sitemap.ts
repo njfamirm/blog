@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next'
 import { getSortedPostsData } from '@/lib/blog'
 import { site } from '@/lib/site'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: site.url,
@@ -20,7 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
-  const blogPosts: MetadataRoute.Sitemap = getSortedPostsData().map((post) => ({
+  const posts = await getSortedPostsData()
+  const blogPosts: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${site.url}/en/blog/${post.slug}`,
     lastModified: new Date(post.date),
     changeFrequency: 'monthly',

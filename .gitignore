@@ -9,9 +9,9 @@ node_modules/
 .open-next/
 .wrangler/
 .env*.local
+.dev.vars
 .DS_Store
 out
-lib/generated/
 
 # TypeScript
 tsconfig.tsbuildinfo
