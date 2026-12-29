@@ -99,7 +99,7 @@ export default async function BlogPostPage({
 
         {/* Article Header */}
         <header className="max-w-3xl mx-auto mb-12 md:mb-16 border-b border-border pb-8 md:pb-12">
-          <h1 dir="auto" className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter mb-6 leading-tight text-balance font-mono">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter mb-6 leading-tight text-balance font-mono">
             {post.title}
           </h1>
 
@@ -150,7 +150,6 @@ export default async function BlogPostPage({
             />
           )}
           <div
-            dir="auto"
             className="blog-content"
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />

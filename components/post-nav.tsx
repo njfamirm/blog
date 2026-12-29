@@ -19,7 +19,7 @@ function NavLink({
       <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground group-hover:text-background/60">
         {direction === 'newer' ? 'Newer ↑' : 'Older ↓'}
       </span>
-      <span dir="auto" className="block mt-2 font-bold tracking-tight text-balance group-hover:text-background">
+      <span className="block mt-2 font-bold tracking-tight text-balance group-hover:text-background">
         {post.title}
       </span>
     </Link>

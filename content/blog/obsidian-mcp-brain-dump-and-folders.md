@@ -1,6 +1,6 @@
 ---
-title: 'فولدر‌بندی یادداشت‌ها سخت‌ترین بخشش است؛ من که مرتب نمی‌کنم'
-summary: 'درباره obsidian mcp، پروژه خودم، و اینکه چرا در یادداشت‌برداری brain dump در یادداشت روزانه را به فولدر‌بندی وسواسی ترجیح می‌دهم و مرتب‌سازی را می‌سپارم به AI.'
+title: 'Folders Are the Hardest Part of Note-Taking; I Don''t Organize Mine'
+summary: 'On my obsidian mcp project, why I dump everything into daily notes and sort it later, and why a note I never organize probably wasn''t important enough.'
 date: 2026-12-29
 tags:
   - Obsidian
@@ -9,10 +9,10 @@ tags:
   - AI
 ---
 
-کلاً در یادداشت‌برداری و جزوه نوشتن، مبحث فولدر‌بندی و دسته‌بندی درست به‌شدت سختی است! و خب وقتی فولدر‌بندی درست نباشد، همان بهتر که نباشد.
+Folder structure and proper categorization in note-taking is brutally hard. And when the folders are wrong, maybe it's better that they don't exist at all.
 
-معمولاً ما در لحظه یادگیری درک درستی از اینکه این یادداشت و کلاً این نوت مال کجاست نداریم. برای همین یک قابلیت خوب Obsidian برای من این است که می‌ریزم کل داده را توی daily آن و بعداً اگر فرصت شد مرتبش می‌کنم.
+In the moment of learning, we rarely have a real sense of where a note belongs. That's why one of my favorite things about Obsidian is that I can dump everything into the daily note and organize it later if I get the chance.
 
-راستش اگر مرتب هم نکنم یعنی اهمیت نداشته که توی زندگیم اولویت بدهم بهش...
+Honestly, if I never get around to organizing it, that means it wasn't important enough for me to give it priority in my life...
 
-**obsidian mcp** هم یک پروژه از خودم است که با همین نوت‌ها و مدیریت دانش کار می‌کند و مرتب‌سازی را می‌سپارم به AI. مثال خوبش همین brain dump است؛ یک متن کلی را می‌ریزی و بعداً خودت یا ابزارها سراغش می‌روید. برای من این بهتر از این است که از اول وسواس دسته‌بندی داشته باشم و آخرش هم ندانم هر چیزی کجا باید برود.
+**obsidian mcp** is a project of mine that works with these same notes and knowledge management, and leaves the organizing to AI. Brain dump is a good example: you throw in one big block of text and later you or your tools can go back to it. For me that's better than obsessing over categories from day one and still ending up unsure where anything goes.

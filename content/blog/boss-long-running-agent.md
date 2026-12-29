@@ -1,6 +1,6 @@
 ---
-title: 'boss؛ ایجنت طولانی‌مدتی که پرامپت‌نویسی را به او می‌سپارم'
-summary: 'چرا به‌جای شروع هر بار از صفر، کانتکست و پرامپت‌نویسی را به یک ایجنت طولانی‌مدت به نام boss می‌سپارم و بقیه کارها را به ساب‌ایجنت‌ها و چت‌های دیگر واگذار می‌کنم.'
+title: 'boss: A Long-Running Agent That Writes the Prompts for Me'
+summary: 'Instead of starting from zero every time, I hand context engineering and prompting to a long-running agent called boss, which delegates the rest to sub-agents and other chats.'
 date: 2026-12-29
 tags:
   - AI
@@ -8,12 +8,12 @@ tags:
   - Workflow
 ---
 
-صبح و شب ما گره خورده به هوش مصنوعی؛ استفاده در کار به‌طور کامل، برای یادگیری، اتوماسیون‌های مختلف و کلی چیز دیگر.
+Most of my day now runs through AI — for work, for learning, for automation, for all sorts of things.
 
-ولی چیزی که برای من خیلی خوب جواب داد، **ایجنت‌های طولانی‌مدت (long-running agents)** بود؛ اینکه مهندسی کانتکست و پرامپت‌نویسی را به خودشان بسپاری. چون سبک کار را می‌فهمند، نیاز را بهتر می‌فهمند و در نهایت پرامپت‌های دقیق‌تری می‌نویسند. خلاصه خیلی بهتر از این است که هر دفعه از صفر شروع کنیم و بگوییم «آره ما کی هستیم، چه پروژه‌ای داریم، چه قوانینی داریم و...».
+But the thing that has worked best for me is long-running agents: handing context engineering and prompt writing over to the agent itself. It understands how I work, understands the need better, and ends up writing more precise prompts. It's much better than starting from zero every single time and explaining again who we are, what the project is, what the rules are, and so on.
 
-البته داشتن کانتکست‌های md هم خیلی خوب است؛ ولی کانتکست یک چت زنده‌تر و دم‌دست‌تر است و هیچ‌کدام جای دیگری را نمی‌گیرند. برای همین مدل کدنویسی و استفاده از AI خودم را کردم به «کار کردن با یک ایجنت» که بقیه کارها را به ایجنت‌های ساب یا چت‌های دیگر می‌سپارد و هندل‌کردن پرامپت و ارتباط با آن‌ها هم دست خودش است.
+Markdown context files are great, but a live chat context is more alive and closer at hand. Neither replaces the other. That's why my coding and AI workflow became "work with one agent" that delegates the rest to sub-agents or other chats, and handles the prompting and communication with them itself.
 
-اسمی که برای این مدل گذاشته‌ام **boss** است؛ یک چت که خودش زیاد وارد کد نمی‌شود و به‌جایش کانتکست را نگه می‌دارد، کارها را تقسیم می‌کند، بریف دقیق می‌دهد، جواب‌ها را چک می‌کند و اگر تناقضی دید دوباره پیگیری می‌کند. برای من همین باعث شد بازدهی‌ام از «هر بار چت جدید و پرامپت تازه» بیشتر باشد؛ چون دانش و سبک کاری در طول زمان در همان چت زنده جمع می‌شود و هر لحظه می‌تواند کارهای موازی را به دست بقیه بدهد.
+I call this model **boss**. It's one chat that doesn't spend much time in the code itself. Instead it holds the context, splits the work, gives precise briefs, checks the answers, and follows up when something doesn't add up. For me this has been more productive than starting a fresh chat with a fresh prompt every time: knowledge and style accumulate in the same living chat over time, and at any moment it can hand parallel work off to someone else.
 
-این مدل هنوز در حال کامل‌تر شدن است و بعداً بیشتر درباره‌اش می‌نویسم.
+This is still evolving, and I'll write more about it later.

@@ -1,6 +1,6 @@
 ---
-title: 'توسعه سبک‌تر با MCP و یک ایجنت داخل تلگرام'
-summary: 'چطور با سبک‌کردن توسعه اپلیکیشن‌ها، اضافه‌کردن یک لایه MCP و وصل‌کردنش به یک ایجنت (مثلاً داخل تلگرام) می‌شود خیلی از نیازها را با سرعت خیلی بالا پیش برد.'
+title: 'Lighter App Development with MCP and an Agent in Telegram'
+summary: 'How keeping app development lightweight, adding an MCP layer, and connecting it to an agent — inside Telegram, for example — lets me ship a lot of needs very fast.'
 date: 2026-12-29
 tags:
   - AI
@@ -9,8 +9,8 @@ tags:
   - Automation
 ---
 
-یکی دیگر از چیزهایی که برای من خیلی خوب جواب داد این بود که توسعه اپلیکیشن‌ها را تا جایی که امکان دارد **سبک** کنم و در صورت امکان یک لایه MCP به آن بدهم و وصلش کنم به یک ایجنت؛ مثلاً داخل تلگرام. این‌طوری خیلی از نیازها را می‌شود با سرعت خیلی بالا توسعه داد، بدون اینکه هر بار مجبور باشیم یک UI یا پروژه سنگین تازه بسازیم.
+Another thing that worked really well for me was making app development as lightweight as possible, adding an MCP layer where I can, and connecting it to an agent — inside Telegram, for example. This way I can build out a lot of needs very fast without starting a new UI or a heavy project every time.
 
-همین باعث شد بروم سراغ توسعه یک **هسته ایجنت** که خیلی روون باشد؛ در مدیریت هزینه و کش و این‌ها بهینه باشد و UX خوبی هم داشته باشد. برای من این ترکیب یعنی: سرویس‌ها و قابلیت‌ها را سبک و قابل‌اتصال نگه دار، ابزارها را از راه MCP در دسترس ایجنت بگذار، و ایجنت را جایی بگذار که خودت هر روز در آن هستی؛ مثلاً همان تلگرام.
+That led me to build an **agent core** that feels smooth, stays efficient with cost and caching, and has a good UX. For me the combination is: keep services and capabilities small and connectable, expose tools to the agent through MCP, and put the agent where you already spend every day — like Telegram.
 
-ایده‌اش ساده است: وقتی میان‌برها و ابزارها دم دست باشند، بیشتر از آن‌ها استفاده می‌کنی و در نتیجه کارهای کوچک و بزرگ با سرعت بیشتری جلو می‌روند. هنوز جای کار زیاد دارد و بعداً بیشتر درباره‌اش می‌نویسم، ولی مسیری که تا اینجا رفته‌ام جواب داده است.
+The idea is simple: when shortcuts and tools are close at hand, you use them more, and small and big tasks move faster. There's still plenty of work left here. I'll write more about it later, but the path so far has been working.

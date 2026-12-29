@@ -1,6 +1,6 @@
 ---
-title: 'در عصر AI هم نباید اسیر ابزار شویم'
-summary: 'چرا به‌عنوان برنامه‌نویس خوب است نیم‌نگاهی به مهاجرت از ابزارهای AI داشته باشیم و خودمان را وارد vendor lock-in نکنیم.'
+title: 'Don''t Get Vendor-Locked in the AI Era'
+summary: 'Why it''s worth keeping half an eye on migration as a programmer and not locking yourself into one AI provider, model, or platform.'
 date: 2026-12-29
 tags:
   - AI
@@ -9,8 +9,8 @@ tags:
   - Vendor Lock-in
 ---
 
-یکی از چیزهایی که این روزها حس می‌کنم برای برنامه‌نویس‌ها مهم است این است که در عصر AI وارد **vendor lock-in** نشویم. نه اینکه از ابزارها و پلتفرم‌های آماده استفاده نکنیم؛ نه، استفاده کنیم و از آن‌ها لذت ببریم، ولی همیشه نیم‌نگاهی داشته باشیم به اینکه شاید یک روزی بخواهیم از این ابزارها مهاجرت کنیم.
+One thing I keep feeling is important for programmers these days is not getting **vendor-locked** in the AI era. I'm not saying avoid ready-made tools and platforms — use them and enjoy them — but always keep half an eye on the day you might want to migrate away.
 
-وقتی همه‌چیز را به یک API، یک مدل یا یک پلتفرم خاص گره می‌زنیم، بعد از مدتی تغییر مدل، تغییر قیمت، تغییر سیاست‌ها یا حتی تصمیم خودمان برای رفتن به گزینه دیگر تبدیل می‌شود به یک پروژه دردناک. برای همین دوست دارم لایه‌هایی که می‌سازم تا حد امکان قابل‌حمل باشند و بشود جای مدل، سرویس یا حتی ایجنت را عوض کرد؛ بدون اینکه مجبور شویم از صفر شروع کنیم.
+When you tie everything to one API, one model, or one platform, changing the model, a price change, a policy change, or even your own decision to move elsewhere turns into a painful project. So I try to keep the layers I build portable: I want to be able to swap the model, the service, or even the agent without starting from zero.
 
-نه به‌خاطر ترس از تغییر، بلکه به‌خاطر اینکه حق انتخاب را برای آینده خودمان نگه داریم. ابزارها می‌آیند و می‌روند؛ چیزی که برای ما می‌ماند کد، معماری و کانتکست خودمان است.
+Not out of fear of change, but to keep future options open. Tools come and go; what stays with us is our code, our architecture, and our context.

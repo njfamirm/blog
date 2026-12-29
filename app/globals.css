@@ -178,8 +178,6 @@
     pre {
       @apply my-8 border border-border p-6 overflow-x-auto shadow-sm;
       background-color: hsl(var(--code-bg));
-      direction: ltr;
-      text-align: left;
     }
 
     pre code {
