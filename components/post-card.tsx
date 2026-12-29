@@ -39,10 +39,10 @@ export function PostCard({ post, index }: { post: PostMeta; index?: number }) {
         )}
         <div className="flex-1 flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 md:gap-8 min-w-0">
           <div className="max-w-3xl">
-            <h2 className="text-xl md:text-2xl font-bold tracking-tight text-balance group-hover:text-background">
+            <h2 dir="auto" className="text-xl md:text-2xl font-bold tracking-tight text-balance group-hover:text-background">
               {post.title}
             </h2>
-            <p className="mt-2 text-muted-foreground font-sans text-sm md:text-base leading-relaxed line-clamp-2 group-hover:text-background/90">
+            <p dir="auto" className="mt-2 text-muted-foreground font-sans text-sm md:text-base leading-relaxed line-clamp-2 group-hover:text-background/90">
               {post.summary}
             </p>
           </div>

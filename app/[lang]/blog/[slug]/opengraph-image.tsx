@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { ImageResponse } from 'next/og'
 import { getPostData, getAllPostSlugs } from '@/lib/blog'
 import { site } from '@/lib/site'
@@ -16,6 +18,10 @@ export default async function Image({
 }) {
   const { slug } = await params
   const post = await getPostData(slug)
+  const isPersian = /[\u0600-\u06FF]/.test(post.title)
+  const persianFont = isPersian
+    ? fs.readFileSync(path.join(process.cwd(), 'assets/fonts/Vazirmatn-Bold.ttf'))
+    : undefined
 
   return new ImageResponse(
     (
@@ -51,10 +57,13 @@ export default async function Image({
         <div
           style={{
             display: 'flex',
-            fontSize: post.title.length > 70 ? 62 : 82,
+            fontSize: isPersian ? 60 : post.title.length > 70 ? 62 : 82,
             fontWeight: 700,
             lineHeight: 1.05,
-            letterSpacing: -2,
+            letterSpacing: isPersian ? 0 : -2,
+            ...(isPersian
+              ? { fontFamily: 'Vazirmatn', direction: 'rtl' as const }
+              : {}),
           }}
         >
           {post.title}
@@ -78,6 +87,20 @@ export default async function Image({
         </div>
       </div>
     ),
-    size
+    {
+      ...size,
+      ...(persianFont
+        ? {
+            fonts: [
+              {
+                name: 'Vazirmatn',
+                data: persianFont,
+                style: 'normal' as const,
+                weight: 700 as const,
+              },
+            ],
+          }
+        : {}),
+    }
   )
 }
