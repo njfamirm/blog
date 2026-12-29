@@ -6,6 +6,8 @@ import { TagIndex } from '@/components/tag-index'
 import { Footer } from '@/components/footer'
 import type { Metadata } from 'next'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Writing',
   description:

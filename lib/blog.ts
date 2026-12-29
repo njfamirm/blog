@@ -1,14 +1,10 @@
-import fs from 'fs'
-import path from 'path'
-import matter from 'gray-matter'
 import { remark } from 'remark'
 import remarkGfm from 'remark-gfm'
 import remarkRehype from 'remark-rehype'
 import rehypeSlug from 'rehype-slug'
 import rehypeHighlight from 'rehype-highlight'
 import rehypeStringify from 'rehype-stringify'
-
-const postsDirectory = path.join(process.cwd(), 'content/blog')
+import generatedPosts from './generated/posts.json'
 
 export interface PostMeta {
   slug: string
@@ -30,8 +26,6 @@ export function tagSlug(tag: string) {
   return tag.toLowerCase()
 }
 
-const coverExtensions = ['jpg', 'jpeg', 'png', 'webp', 'avif']
-
 export interface PostCover {
   /** In-article, 1600px wide. */
   full: string
@@ -41,72 +35,26 @@ export interface PostCover {
   og: string
 }
 
-function publicFile(publicPath: string) {
-  return fs.existsSync(path.join(process.cwd(), 'public', publicPath))
-    ? publicPath
-    : undefined
+interface StoredPost extends PostMeta {
+  content: string
 }
 
-/**
- * Covers live at public/img/blog/<slug>/cover.<ext> by convention, so a post
- * gets one by dropping the file in. Frontmatter `cover` overrides the lookup.
- *
- * Sized derivatives come from `pnpm prebuild`; each falls back to the source
- * cover so a dev run without that step still shows the image.
- */
-function findCover(slug: string, fromMatter?: string): PostCover | undefined {
-  const source =
-    fromMatter ??
-    coverExtensions
-      .map((ext) => publicFile(`/img/blog/${slug}/cover.${ext}`))
-      .find(Boolean)
-
-  if (!source) return undefined
-
-  const derivative = (name: string) =>
-    publicFile(`/img/blog/${slug}/${name}`) ?? source
-
-  return {
-    full: derivative('cover-1600.webp'),
-    thumb: derivative('cover-320.webp'),
-    og: derivative('cover-og.jpg'),
-  }
-}
-
-function readPostFile(slug: string) {
-  const fullPath = path.join(postsDirectory, `${slug}.md`)
-  const fileContents = fs.readFileSync(fullPath, 'utf8')
-  const { data, content } = matter(fileContents)
-
-  const meta: PostMeta = {
-    slug,
-    title: data.title as string,
-    summary: data.summary as string,
-    // gray-matter parses unquoted YAML dates into Date objects
-    date: data.date instanceof Date
-      ? data.date.toISOString().split('T')[0]
-      : String(data.date),
-    tags: (data.tags || []).map(String) as string[],
-    canonical: data.canonical as string | undefined,
-    draft: data.draft === true,
-    cover: findCover(slug, data.cover as string | undefined),
-  }
-
-  return { meta, content }
-}
+const posts = generatedPosts as StoredPost[]
 
 export function getAllPostSlugs(): string[] {
-  return fs
-    .readdirSync(postsDirectory)
-    .filter((fileName) => fileName.endsWith('.md'))
-    .map((fileName) => fileName.replace(/\.md$/, ''))
+  return posts.map((post) => post.slug)
+}
+
+function toMeta(post: StoredPost): PostMeta {
+  const { content: _content, ...meta } = post
+  return meta
 }
 
 /** Newest first. */
 export function getSortedPostsData(): PostMeta[] {
-  return getAllPostSlugs()
-    .map((slug) => readPostFile(slug).meta)
-    .filter((meta) => !meta.draft)
+  return posts
+    .filter((post) => !post.draft)
+    .map(toMeta)
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
 }
 
@@ -115,8 +63,8 @@ export function getSortedPostsData(): PostMeta[] {
  * which is why it counts up from the oldest rather than down from the newest.
  */
 export function getPostNumbers(): Map<string, number> {
-  const posts = getSortedPostsData()
-  return new Map(posts.map((post, i) => [post.slug, posts.length - i]))
+  const sorted = getSortedPostsData()
+  return new Map(sorted.map((post, i) => [post.slug, sorted.length - i]))
 }
 
 export interface TagInfo {
@@ -151,14 +99,15 @@ export function getPostsByTag(slug: string): PostMeta[] {
 
 /** Neighbours in reverse-chronological order. */
 export function getAdjacentPosts(slug: string) {
-  const posts = getSortedPostsData()
-  const i = posts.findIndex((post) => post.slug === slug)
+  const sorted = getSortedPostsData()
+  const i = sorted.findIndex((post) => post.slug === slug)
   if (i === -1) return { newer: undefined, older: undefined }
-  return { newer: posts[i - 1], older: posts[i + 1] }
+  return { newer: sorted[i - 1], older: sorted[i + 1] }
 }
 
 export async function getPostData(slug: string): Promise<Post> {
-  const { meta, content } = readPostFile(slug)
+  const stored = posts.find((post) => post.slug === slug)
+  if (!stored) throw new Error(`Post not found: ${slug}`)
 
   const processedContent = await remark()
     .use(remarkGfm)
@@ -166,7 +115,7 @@ export async function getPostData(slug: string): Promise<Post> {
     .use(rehypeSlug)
     .use(rehypeHighlight)
     .use(rehypeStringify)
-    .process(content)
+    .process(stored.content)
 
-  return { ...meta, contentHtml: processedContent.toString() }
+  return { ...toMeta(stored), contentHtml: processedContent.toString() }
 }

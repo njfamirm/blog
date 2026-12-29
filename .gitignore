@@ -6,9 +6,12 @@ __v0_jsx-dev-runtime.ts
 # Common ignores
 node_modules/
 .next/
+.open-next/
+.wrangler/
 .env*.local
 .DS_Store
 out
+lib/generated/
 
 # TypeScript
 tsconfig.tsbuildinfo
