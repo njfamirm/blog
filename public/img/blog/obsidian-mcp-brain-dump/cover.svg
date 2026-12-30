@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600">
+  <rect width="1600" height="1600" fill="#f3c9b8"/>
+  <circle cx="1540" cy="1420" r="330" fill="#ff4d2e" fill-opacity="0.10"/>
+  <circle cx="80" cy="120" r="260" fill="#fbf6ec" fill-opacity="0.45"/>
+
+  <!-- header -->
+  <text x="92" y="108" fill="#101826" fill-opacity="0.78" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="21" letter-spacing="4">NJFAMIRM.IR / NOTES</text>
+  <text x="1508" y="108" text-anchor="end" fill="#101826" fill-opacity="0.6" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="19" letter-spacing="3">2026 / 05</text>
+
+  <!-- tilted note + ink stroke -->
+  <g transform="rotate(-7 1160 540)">
+    <rect x="880" y="250" width="520" height="620" fill="#101826" fill-opacity="0.12"/>
+    <path d="M 880 230 H 1320 L 1400 310 V 850 H 880 Z" fill="#fbf6ec" stroke="#101826" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M 1320 230 V 310 H 1400" fill="#f3c9b8" stroke="#101826" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="940" y="400" width="300" height="18" rx="9" fill="#101826" fill-opacity="0.26"/>
+    <rect x="940" y="455" width="390" height="18" rx="9" fill="#101826" fill-opacity="0.18"/>
+    <rect x="940" y="510" width="340" height="18" rx="9" fill="#101826" fill-opacity="0.18"/>
+    <rect x="940" y="565" width="250" height="18" rx="9" fill="#101826" fill-opacity="0.18"/>
+    <path d="M 930 720 C 1030 640, 1110 790, 1210 700 S 1340 620, 1372 680" fill="none" stroke="#ff4d2e" stroke-width="34" stroke-linecap="round"/>
+    <path d="M 1318 612 L 1384 664 L 1322 730 Z" fill="#ff4d2e"/>
+  </g>
+
+  <!-- title block -->
+  <rect x="92" y="872" width="84" height="10" fill="#ff4d2e"/>
+  <text x="84" y="1076" fill="#101826" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="196" font-weight="800" letter-spacing="-7">LOWER</text>
+  <text x="84" y="1276" fill="#101826" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="196" font-weight="800" letter-spacing="-7">FRICTION</text>
+  <text x="94" y="1356" fill="#101826" fill-opacity="0.78" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="30" letter-spacing="0.4">Write first. Organize later (or never).</text>
+
+  <!-- footer -->
+  <line x1="52" y1="1452" x2="1548" y2="1452" stroke="#101826" stroke-opacity="0.22" stroke-width="2"/>
+  <text x="92" y="1514" fill="#101826" fill-opacity="0.72" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="19" letter-spacing="3">WRITING &#183; NOTES &#183; OBSIDIAN</text>
+  <text x="1508" y="1514" text-anchor="end" fill="#101826" fill-opacity="0.72" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="19" letter-spacing="3">NOTE-TAKING IS THINKING</text>
+</svg>

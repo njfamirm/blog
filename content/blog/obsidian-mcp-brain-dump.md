@@ -1,6 +1,6 @@
 ---
 title: 'Lowering the Friction to Write Notes'
-summary: 'I''ve been trying to understand why I write notes some days and not others. Folder structure is probably not the hard part — lowering the friction to write is. These are the things that have helped me so far, and why I think writing is worth the effort.'
+summary: 'I spent years changing note-taking apps and redesigning folder structures before realizing the real problem was friction. Writing is how I think, and notes don''t need a perfect home before they get written down.'
 date: 2026-12-29
 tags:
   - Notes
@@ -9,87 +9,41 @@ tags:
   - AI
 ---
 
-I've been trying to understand why I write notes some days and not others. For a while I blamed my folder structure. Maybe I didn't have the right categories, or the right system, or the right way to organize things. I kept redesigning the setup instead of writing.
+I have been taking notes for about six years. I started in Google Keep, then used a paper notebook, then Google Docs, then OneNote, and finally ended up in Obsidian. Each one had good and bad sides, but the thing I kept fighting was not the app. It was deciding where a note belongs.
 
-I'm starting to think I had it backwards. In the moment of learning something new, I rarely know where a note belongs. Requiring myself to decide that before writing is a tax on the thought itself. Sometimes the honest answer is: this note doesn't have a home yet, and maybe it never needs one.
+I wrote a short note in my Obsidian vault in April about this. Most of it is just a few sentences: folder structure is hard, and when the folders are wrong, maybe it's better that they don't exist at all. In the moment of learning, we usually don't know where the note belongs. Obsidian's daily note gave me a simple escape: dump everything there, and if I get the chance later, organize it.
 
-So I've been trying to lower the friction instead. If I can write something down without stopping to decide where it goes, more notes survive. Obsidian's daily note has been good for this: I dump everything there and figure out the rest later, if I ever get around to it.
+And if I never organize it, maybe that means it wasn't important enough to me to give it priority. I'm still not entirely sure that's a good rule or just a convenient way to avoid cleaning up, but it has made writing much easier.
 
-And honestly, if I never get around to organizing a note, maybe it wasn't important enough for me to give it priority in my life. I'm still not sure whether that's a good rule or just a convenient excuse, but it has made writing easier.
+## The folder tax
+
+Requiring myself to choose a category before writing is a tax on the thought itself. I paid that tax for years without noticing. I would open Obsidian, stare at the folder tree, think "where does this go?", and then the thought would be gone — or I'd save it "later" somewhere and never come back.
+
+What I'm trying now is deliberately boring: write first, decide later. Notes don't need a home yet. A daily note is a good enough home. You can always move something later, or never.
+
+I also noticed that the things in my vault that were most useful later were usually short fragments, not polished essays. A few lines, a link, a question I didn't want to forget. That's not a system I designed. It's just what survived when the friction was low enough.
+
+## How I capture notes now
+
+My vault has changed enough over the years that I've accumulated a few small habits. They aren't a method anyone else has to follow; they're just what works for me right now.
+
+We stopped using folders as the main organization. I still have some folders, but the default is the daily note. When I read a physical book, I mark the important paragraph and copy it later, with at least one line of my own take on it. When I'm in a class or watching a talk, I write small atomic notes instead of long linear pages, and I try to link them to something I already know. If typing feels too slow, I use voice-to-text to get the idea out, then maybe clean it up later.
+
+A few technical features of Obsidian have helped more than I expected: tags like `#topic`, wikilinks like `[[some idea]]` even when that note doesn't exist yet, and checkboxes for small tasks inside a note. They let me mark meaning while writing without leaving the page or deciding on a structure.
+
+I've also been experimenting with a short evening brain dump — writing down what's unfinished and three small things that went well, like a nightly review. I'm not consistent with it. But I notice that when I do it, my mind has less trouble letting go of open loops. Maybe that's the Zeigarnik effect doing its thing, or maybe it's just the relief of not carrying everything in my head until I sleep.
 
 ## Why I keep coming back to writing
 
-I don't want to pretend writing notes is some magic productivity system. For me it's simpler than that: writing helps me notice what I actually think. An idea can feel complete in my head until I try to put it into a sentence. Writing is a small test of whether the idea can survive outside my brain.
+I'm not a productivity coach, and I don't write notes because I'm a perfectly organized person. I write notes because — as I wrote in my vault once — note-taking is not reporting on your thinking; it is thinking. Put a thought into a sentence and you quickly find out whether it can survive outside your head. Most of the time it can't, or it becomes something different and better.
 
-There's also a practical side. Thoughts I never write down compete with everything else in my working memory, and then quietly disappear. A note I wrote down can at least be found again later, linked to something else, or used as raw material. I can't count how many times an old note turned out to be more useful than I expected.
+Writing also gives my future self something to find. I can link old notes together and notice patterns I would never see in the moment. And now that AI tools can search a vault, the notes I wrote months ago become useful again: they can be retrieved, connected, or questioned. A note you never wrote cannot be found by anyone, human or AI.
 
-A few things I've noticed:
+## AI as a patient janitor (still figuring this out)
 
-- I stop carrying so much in my head when it's written down somewhere searchable.
-- I see patterns across notes that I wouldn't notice day to day.
-- Old notes show me how my thinking has changed, which is useful and sometimes a little uncomfortable.
-- When I write more, my tools get more useful too. Search, links, and AI can only work with the notes that actually exist.
+I'm curious about using AI to organize notes, because organization is the part I keep postponing. But I don't want AI to become another place where thoughts disappear. The notes should stay in my vault, as plain Markdown; AI should help me find and connect them, not rewrite my voice or invent links that aren't there.
 
-None of this needs a perfect system. It just needs a way to get the thought out of my head before it disappears.
-
-## Where the friction comes from
-
-When I fail to write, it's usually not because I have nothing to say. It's a pile of small costs adding up:
-
-- deciding where the note belongs before I've even written it;
-- wanting it to be formatted properly or titled nicely;
-- opening the right app, finding the right page, getting distracted on the way;
-- editing while I'm still capturing, so the note never feels "done";
-- the growing guilt of notes I never organized;
-- not quite trusting the tool — a slow app or a sync problem is enough to make me avoid it.
-
-I've realized I can't solve this with more discipline. I need to remove the decisions from the moment of writing.
-
-## Things that have helped me so far
-
-These are not rules I follow perfectly. They're just things that seem to make writing a little easier for me.
-
-### One default place to dump
-
-I try to keep one obvious place for new thoughts. For me it's the daily note in Obsidian. A quote, a question, a link, a half-formed paragraph — it all goes there. On my phone I want the same thing: one target, no categories, no decisions. The note doesn't have to be good. It just has to exist.
-
-### Write first, organize later
-
-Capturing and organizing feel like different jobs to me now. Capturing should be fast and a bit messy. Organizing can happen later, or never. When I write, I try not to open folders or add links or think about titles. Those things can wait.
-
-### Make starting cheap
-
-The difference between writing a note and skipping it is often just a few seconds. A global shortcut on desktop, a quick capture on the phone, or a daily note that opens by default helps. If I have to think for five seconds about how to start, I've already lost interest. Voice is another option I want to get better at using: sometimes saying a messy paragraph out loud is easier than typing a clean one.
-
-### Keep notes short and a little ugly
-
-Most of my useful notes are short: a sentence, a few bullets, a link with one line of context. Writing short notes makes it easier to start and easier to find things later. A note doesn't have to be an essay to be worth keeping.
-
-### Don't edit while capturing
-
-I'm still bad at this one. I'll write a sentence and immediately want to rewrite it. But editing while capturing turns a small thought into a project. I'm trying to separate the two: write it down first, edit later only if I actually need to.
-
-### Search and links instead of folders
-
-Folders are one hierarchy, and I rarely experience my thoughts as a hierarchy. Search, tags, and backlinks let a note belong to several things at once. I like that I can write `[[some idea]]` while writing and let the link be resolved later. If I never link it, search can still find it.
-
-### Templates only for recurring things
-
-I like templates for daily notes or a recurring checklist. I don't like templates for thinking. If a template makes me stand in front of a form before I've had the thought, it's adding friction instead of removing it. I try to use them only when they save a decision, not when they add one.
-
-### Keep the review small and optional
-
-I've tried strict daily reviews and they quickly became another thing to feel behind on. What works better for me is a loose, occasional pass: look at the week's notes, add an obvious link, maybe move something important into a project note. If I miss a week, nothing terrible happens. The notes are still there.
-
-### Let some notes stay messy
-
-This is the part I'm still learning to accept. A pile of unorganized notes is usually more useful to me than a perfectly empty system. If I never organize something, maybe that's okay. The alternative — not writing it down at all — is definitely worse.
-
-## Where AI fits in (and where I'm still unsure)
-
-I'm curious about using AI to make retrieval and organization easier, because that's the part I keep postponing. But I don't want AI to become another place where thoughts disappear. I want my notes to stay in my vault, as plain Markdown, owned by me. AI should help me find and connect them, not lock them inside a chat history.
-
-That's part of why I've been working on [Vault Hub](/en/blog/vault-hub): a small service that gives tools a careful way to search, read, and edit notes over MCP. I don't think AI should write my notes for me. I'm more interested in whether it can be a patient janitor for the messy parts — as long as it can't silently overwrite something I care about. I'm still figuring out what that should look like in practice.
+With [Vault Hub](/en/blog/vault-hub) I've been experimenting with giving an agent tools like `search`, `read_note`, `edit_file`, and `note_links`. The edits require an `expected_hash` so an agent can't silently overwrite a file, and conflicts are surfaced instead of hidden. It's still early, and I don't know yet how much of my vault I want an agent touching. But the idea of letting a tool find related notes or tidy up links — like a patient janitor — feels more useful to me than letting AI write my notes for me.
 
 ## Still figuring it out
 
