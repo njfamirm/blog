@@ -1,73 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600">
   <defs>
-    <radialGradient id="glow" cx="78%" cy="48%" r="55%">
-      <stop offset="0%" stop-color="#1a1512"/>
-      <stop offset="55%" stop-color="#0d0d0e"/>
+    <radialGradient id="bg" cx="68%" cy="39%" r="72%">
+      <stop offset="0%" stop-color="#18130f"/>
+      <stop offset="48%" stop-color="#0d0d0e"/>
       <stop offset="100%" stop-color="#09090a"/>
     </radialGradient>
-    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1.2" fill="#ffffff" fill-opacity="0.075"/>
     </pattern>
-    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#09090a" stop-opacity="0"/>
-      <stop offset="1" stop-color="#09090a" stop-opacity="0.6"/>
-    </linearGradient>
   </defs>
 
-  <rect width="1600" height="900" fill="url(#glow)"/>
-  <rect width="1600" height="900" fill="url(#dots)"/>
+  <rect width="1600" height="1600" fill="url(#bg)"/>
+  <rect width="1600" height="1600" fill="url(#dots)"/>
+  <rect x="52" y="52" width="1496" height="1496" fill="none" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1.5"/>
+  <line x1="52" y1="140" x2="1548" y2="140" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
 
-  <!-- fine frame -->
-  <rect x="48" y="48" width="1504" height="804" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>
-  <line x1="48" y1="132" x2="1552" y2="132" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
-  <line x1="48" y1="768" x2="1552" y2="768" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="92" y="108" fill="#f4f0e8" fill-opacity="0.74" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="21" letter-spacing="4">NJFAMIRM.IR / NOTES</text>
+  <text x="1508" y="108" text-anchor="end" fill="#f4f0e8" fill-opacity="0.52" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="19" letter-spacing="3">2026 / 01</text>
 
-  <!-- header / footer -->
-  <text x="84" y="100" fill="#f2eee6" fill-opacity="0.72" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="19" letter-spacing="4">NJFAMIRM.IR / NOTES</text>
-  <text x="1516" y="100" text-anchor="end" fill="#f2eee6" fill-opacity="0.5" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="17" letter-spacing="3">2026</text>
+  <!-- bold hub element -->
+  <g transform="translate(1090 620)">
+    <circle r="455" fill="#ff5a36"/>
+    <circle r="388" fill="none" stroke="#0a0a0b" stroke-opacity="0.9" stroke-width="16"/>
+    <circle r="306" fill="#0a0a0b"/>
+    <circle r="306" fill="none" stroke="#f4f0e8" stroke-opacity="0.16" stroke-width="1.5"/>
 
-  <!-- title block -->
-  <rect x="84" y="300" width="52" height="6" fill="#ff5a36"/>
-  <text x="78" y="458" fill="#f6f2ea" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="142" font-weight="700" letter-spacing="-6">VAULT</text>
-  <text x="78" y="588" fill="#f6f2ea" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="142" font-weight="700" letter-spacing="-6">HUB</text>
-  <text x="86" y="660" fill="#f2eee6" fill-opacity="0.66" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="23" letter-spacing="1">Sync and MCP for Obsidian, in one small binary.</text>
+    <path d="M 0 -306 A 306 306 0 0 1 265 153" fill="none" stroke="#ff5a36" stroke-width="28" stroke-linecap="butt"/>
+    <path d="M -265 153 A 306 306 0 0 1 -108 -286" fill="none" stroke="#f4f0e8" stroke-opacity="0.72" stroke-width="28" stroke-linecap="butt"/>
 
-  <!-- geometric vault / hub motif -->
-  <g transform="translate(1230 450)">
-    <circle r="292" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1.5"/>
-    <circle r="238" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
-    <path d="M 0 -238 A 238 238 0 0 1 206 119" fill="none" stroke="#ff5a36" stroke-width="3" stroke-linecap="round"/>
-    <path d="M -206 119 A 238 238 0 0 1 -92 -220" fill="none" stroke="#f2eee6" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
-    <circle r="168" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
-    <circle r="92" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1.5"/>
+    <circle r="196" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+    <circle r="112" fill="none" stroke="#ff5a36" stroke-opacity="0.55" stroke-width="1.5"/>
 
-    <!-- sync nodes -->
-    <g fill="#f2eee6" fill-opacity="0.8">
-      <circle cx="0" cy="-238" r="4"/>
-      <circle cx="168" cy="-168" r="4"/>
-      <circle cx="238" cy="0" r="4"/>
-      <circle cx="168" cy="168" r="4"/>
-      <circle cx="0" cy="238" r="4"/>
-      <circle cx="-168" cy="168" r="4"/>
-      <circle cx="-238" cy="0" r="4"/>
-      <circle cx="-168" cy="-168" r="4"/>
+    <g fill="#f4f0e8">
+      <circle cx="0" cy="-388" r="13"/>
+      <circle cx="274" cy="-274" r="13"/>
+      <circle cx="388" cy="0" r="13"/>
+      <circle cx="274" cy="274" r="13"/>
+      <circle cx="0" cy="388" r="13"/>
+      <circle cx="-274" cy="274" r="13"/>
+      <circle cx="-388" cy="0" r="13"/>
+      <circle cx="-274" cy="-274" r="13"/>
     </g>
-    <g stroke="#ffffff" stroke-opacity="0.12" stroke-width="1">
-      <line x1="0" y1="0" x2="0" y2="-238"/>
-      <line x1="0" y1="0" x2="168" y2="-168"/>
-      <line x1="0" y1="0" x2="238" y2="0"/>
-      <line x1="0" y1="0" x2="168" y2="168"/>
-      <line x1="0" y1="0" x2="0" y2="238"/>
-      <line x1="0" y1="0" x2="-168" y2="168"/>
-      <line x1="0" y1="0" x2="-238" y2="0"/>
-      <line x1="0" y1="0" x2="-168" y2="-168"/>
+    <g stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5">
+      <line x1="0" y1="0" x2="0" y2="-388"/>
+      <line x1="0" y1="0" x2="274" y2="-274"/>
+      <line x1="0" y1="0" x2="388" y2="0"/>
+      <line x1="0" y1="0" x2="274" y2="274"/>
+      <line x1="0" y1="0" x2="0" y2="388"/>
+      <line x1="0" y1="0" x2="-274" y2="274"/>
+      <line x1="0" y1="0" x2="-388" y2="0"/>
+      <line x1="0" y1="0" x2="-274" y2="-274"/>
     </g>
-    <circle r="28" fill="#ff5a36"/>
-    <circle r="10" fill="#09090a"/>
-    <rect x="-6" y="-6" width="12" height="12" fill="#ff5a36" transform="rotate(45)"/>
+
+    <rect x="-38" y="-38" width="76" height="76" fill="#ff5a36" transform="rotate(45)"/>
+    <circle r="18" fill="#0a0a0b"/>
   </g>
 
-  <!-- bottom meta -->
-  <text x="84" y="814" fill="#f2eee6" fill-opacity="0.55" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="17" letter-spacing="3">RUST &#183; SQLITE &#183; DOCKER &#183; SELF-HOSTED</text>
-  <text x="1516" y="814" text-anchor="end" fill="#f2eee6" fill-opacity="0.55" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="17" letter-spacing="3">OBSIDIAN &#183; MCP</text>
+  <!-- big editorial title -->
+  <rect x="92" y="804" width="74" height="10" fill="#ff5a36"/>
+  <text x="84" y="1068" fill="#f6f2ea" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="236" font-weight="700" letter-spacing="-11">VAULT</text>
+  <text x="84" y="1280" fill="#f6f2ea" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="236" font-weight="700" letter-spacing="-11">HUB</text>
+  <rect x="676" y="1124" width="58" height="58" fill="#ff5a36"/>
+
+  <text x="94" y="1372" fill="#f4f0e8" fill-opacity="0.72" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="31" letter-spacing="0.5">Sync + MCP for Obsidian, in one small binary.</text>
+
+  <line x1="52" y1="1452" x2="1548" y2="1452" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+  <text x="92" y="1514" fill="#f4f0e8" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="19" letter-spacing="3">RUST &#183; SQLITE &#183; DOCKER &#183; SELF-HOSTED</text>
+  <text x="1508" y="1514" text-anchor="end" fill="#f4f0e8" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="19" letter-spacing="3">OBSIDIAN &#183; MCP</text>
 </svg>
