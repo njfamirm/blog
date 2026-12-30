@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600">
   <defs>
-    <radialGradient id="bg" cx="68%" cy="39%" r="72%">
-      <stop offset="0%" stop-color="#18130f"/>
-      <stop offset="48%" stop-color="#0d0d0e"/>
+    <radialGradient id="bg" cx="50%" cy="34%" r="78%">
+      <stop offset="0%" stop-color="#1a1410"/>
+      <stop offset="50%" stop-color="#0d0d0e"/>
       <stop offset="100%" stop-color="#09090a"/>
     </radialGradient>
     <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1.2" fill="#ffffff" fill-opacity="0.075"/>
+      <circle cx="1" cy="1" r="1.2" fill="#ffffff" fill-opacity="0.07"/>
     </pattern>
   </defs>
 
@@ -15,55 +15,50 @@
   <rect x="52" y="52" width="1496" height="1496" fill="none" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1.5"/>
   <line x1="52" y1="140" x2="1548" y2="140" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
 
+  <!-- header -->
   <text x="92" y="108" fill="#f4f0e8" fill-opacity="0.74" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="21" letter-spacing="4">NJFAMIRM.IR / NOTES</text>
   <text x="1508" y="108" text-anchor="end" fill="#f4f0e8" fill-opacity="0.52" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="19" letter-spacing="3">2026 / 01</text>
 
-  <!-- bold hub element -->
-  <g transform="translate(1090 620)">
-    <circle r="455" fill="#ff5a36"/>
-    <circle r="388" fill="none" stroke="#0a0a0b" stroke-opacity="0.9" stroke-width="16"/>
-    <circle r="306" fill="#0a0a0b"/>
-    <circle r="306" fill="none" stroke="#f4f0e8" stroke-opacity="0.16" stroke-width="1.5"/>
-
-    <path d="M 0 -306 A 306 306 0 0 1 265 153" fill="none" stroke="#ff5a36" stroke-width="28" stroke-linecap="butt"/>
-    <path d="M -265 153 A 306 306 0 0 1 -108 -286" fill="none" stroke="#f4f0e8" stroke-opacity="0.72" stroke-width="28" stroke-linecap="butt"/>
-
-    <circle r="196" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
-    <circle r="112" fill="none" stroke="#ff5a36" stroke-opacity="0.55" stroke-width="1.5"/>
-
+  <!-- centered element: hub / vault ring -->
+  <g transform="translate(800 548)">
+    <circle r="338" fill="#ff5a36"/>
+    <circle r="286" fill="none" stroke="#0a0a0b" stroke-opacity="0.92" stroke-width="14"/>
+    <circle r="222" fill="#0a0a0b"/>
+    <circle r="222" fill="none" stroke="#f4f0e8" stroke-opacity="0.18" stroke-width="1.5"/>
+    <path d="M 0 -222 A 222 222 0 0 1 192 111" fill="none" stroke="#ff5a36" stroke-width="22"/>
+    <path d="M -192 111 A 222 222 0 0 1 -78 -207" fill="none" stroke="#f4f0e8" stroke-opacity="0.7" stroke-width="22"/>
+    <circle r="142" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+    <circle r="80" fill="none" stroke="#ff5a36" stroke-opacity="0.62" stroke-width="1.5"/>
     <g fill="#f4f0e8">
-      <circle cx="0" cy="-388" r="13"/>
-      <circle cx="274" cy="-274" r="13"/>
-      <circle cx="388" cy="0" r="13"/>
-      <circle cx="274" cy="274" r="13"/>
-      <circle cx="0" cy="388" r="13"/>
-      <circle cx="-274" cy="274" r="13"/>
-      <circle cx="-388" cy="0" r="13"/>
-      <circle cx="-274" cy="-274" r="13"/>
+      <circle cx="0" cy="-286" r="10"/>
+      <circle cx="202" cy="-202" r="10"/>
+      <circle cx="286" cy="0" r="10"/>
+      <circle cx="202" cy="202" r="10"/>
+      <circle cx="0" cy="286" r="10"/>
+      <circle cx="-202" cy="202" r="10"/>
+      <circle cx="-286" cy="0" r="10"/>
+      <circle cx="-202" cy="-202" r="10"/>
     </g>
     <g stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5">
-      <line x1="0" y1="0" x2="0" y2="-388"/>
-      <line x1="0" y1="0" x2="274" y2="-274"/>
-      <line x1="0" y1="0" x2="388" y2="0"/>
-      <line x1="0" y1="0" x2="274" y2="274"/>
-      <line x1="0" y1="0" x2="0" y2="388"/>
-      <line x1="0" y1="0" x2="-274" y2="274"/>
-      <line x1="0" y1="0" x2="-388" y2="0"/>
-      <line x1="0" y1="0" x2="-274" y2="-274"/>
+      <line x1="0" y1="0" x2="0" y2="-286"/>
+      <line x1="0" y1="0" x2="202" y2="-202"/>
+      <line x1="0" y1="0" x2="286" y2="0"/>
+      <line x1="0" y1="0" x2="202" y2="202"/>
+      <line x1="0" y1="0" x2="0" y2="286"/>
+      <line x1="0" y1="0" x2="-202" y2="202"/>
+      <line x1="0" y1="0" x2="-286" y2="0"/>
+      <line x1="0" y1="0" x2="-202" y2="-202"/>
     </g>
-
-    <rect x="-38" y="-38" width="76" height="76" fill="#ff5a36" transform="rotate(45)"/>
-    <circle r="18" fill="#0a0a0b"/>
+    <rect x="-28" y="-28" width="56" height="56" fill="#ff5a36" transform="rotate(45)"/>
+    <circle r="13" fill="#0a0a0b"/>
   </g>
 
-  <!-- big editorial title -->
-  <rect x="92" y="804" width="74" height="10" fill="#ff5a36"/>
-  <text x="84" y="1068" fill="#f6f2ea" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="236" font-weight="700" letter-spacing="-11">VAULT</text>
-  <text x="84" y="1280" fill="#f6f2ea" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="236" font-weight="700" letter-spacing="-11">HUB</text>
-  <rect x="676" y="1124" width="58" height="58" fill="#ff5a36"/>
+  <!-- title block with breathing room -->
+  <rect x="768" y="945" width="64" height="7" fill="#ff5a36"/>
+  <text x="800" y="1140" text-anchor="middle" fill="#f6f2ea" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="158" font-weight="700" letter-spacing="-6">VAULT HUB</text>
+  <text x="800" y="1235" text-anchor="middle" fill="#f4f0e8" fill-opacity="0.72" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="30" letter-spacing="0.5">Sync + MCP for Obsidian, in one small binary.</text>
 
-  <text x="94" y="1372" fill="#f4f0e8" fill-opacity="0.72" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="31" letter-spacing="0.5">Sync + MCP for Obsidian, in one small binary.</text>
-
+  <!-- footer -->
   <line x1="52" y1="1452" x2="1548" y2="1452" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
   <text x="92" y="1514" fill="#f4f0e8" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="19" letter-spacing="3">RUST &#183; SQLITE &#183; DOCKER &#183; SELF-HOSTED</text>
   <text x="1508" y="1514" text-anchor="end" fill="#f4f0e8" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="19" letter-spacing="3">OBSIDIAN &#183; MCP</text>
